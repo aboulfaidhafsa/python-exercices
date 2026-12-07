@@ -1,25 +1,28 @@
-def verifier_temperature(temperature):
-    if temperature < 0:
-        etat = "gel"
-    elif temperature < 15:
-        etat = "froid"
-    elif temperature < 25:
-        etat = "doux"
-    else:
-        etat = "chaud"
-        
-    print(f"{temperature} degre c ; {etat}")
-
-# Test des valeurs demandées pour vérifier les cas limites
+# 1 & 2. Classification de la température et test des cas limites
 temperatures = [-3, 0, 15, 31]
 
-for t in temperatures:
-    verifier_temperature(t)
-
-def verifier_annee_bissextile(annee):
-    if (annee % 4 == 0 and annee % 100 != 0) or (annee % 400 == 0):
-        print(f"{annee} ; bissextille")
+for temperature in temperatures:
+    if temperature < 0:
+        categorie = "gel"
+    elif temperature < 15:
+        categorie = "froid"
+    elif temperature < 25:
+        categorie = "doux"
     else:
-        print(f"{annee} ; non bissextille")
+        categorie = "chaud"
 
+    print(f"{temperature} °C : {categorie}")
+
+print()
+
+# 3 & 4. Vérification des années bissextiles et test des valeurs demandées
+annees = [2024, 1900, 2000]
+
+for annee in annees:
+    if (annee % 4 == 0 and annee % 100 != 0) or (annee % 400 == 0):
+        statut = "bissextile"
+    else:
+        statut = "non bissextile"
+
+    print(f"{annee} : {statut}")
 
